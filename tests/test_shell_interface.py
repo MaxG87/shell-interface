@@ -71,3 +71,8 @@ def test_pipe_pass_cmd_to_cmd_breaks_on_failing_real_cmd() -> None:
     real_command = ["false"]
     with pytest.raises(sh.ShellInterfaceError):
         sh.pipe_pass_cmd_to_real_cmd(pass_cmd, real_command)
+
+
+def test_get_group_rejects_empty_user_name() -> None:
+    with pytest.raises(sh.ShellInterfaceError):
+        sh.get_group("")
