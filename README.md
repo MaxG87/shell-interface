@@ -43,3 +43,6 @@ user = get_user()
 group = get_group(user)
 print(f"User: {user}, Group: {group}")
 ```
+
+If you pass an unknown user name to `get_group`, the underlying `id` command
+fails and `get_group` raises `shell_interface.ShellInterfaceError`.

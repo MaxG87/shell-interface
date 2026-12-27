@@ -158,6 +158,12 @@ def get_group(user: str) -> str:
     --------
     str
         name of the group of the specified user
+
+    Raises:
+    -------
+    ShellInterfaceError
+        if `id` exits with a non-zero status, for example when the user
+        does not exist
     """
     raw_group = run_cmd(cmd=["id", "-gn", user], capture_output=True)
     group = raw_group.stdout.decode().splitlines()[0]
